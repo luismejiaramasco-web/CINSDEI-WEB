@@ -1,0 +1,111 @@
+---
+import Social from "./Social.astro";
+import Logo from "../global/Logo.astro";
+import config from ".astro/config.generated.json";
+import Icons from "@/helpers/Icons.astro";
+import social from "@/config/social.json";
+import Navbar from "../global/header/Navbar.astro";
+import { markdownify } from "@/lib/utils/textConverter";
+import { useTranslations } from "@/lib/utils/i18nUtils.ts";
+
+const {
+  settings: {
+    headerOffcanvas: { enable, logo, description },
+    contactInfo: { address, phone, email, officeHours },
+  },
+} = config;
+
+const t = await useTranslations(Astro.currentLocale as string);
+
+const { offcanvas, navigationButton } = Astro.props;
+
+if (!enable) {
+  return null;
+}
+---
+
+<div
+  data-lenis-scroll-native
+  class="flex h-screen flex-col justify-between space-y-6 overflow-y-auto bg-white px-6 pt-6 pb-6 sm:px-8 sm:pt-8 md:px-12">
+  
+  {/* Top bar with Logo and Close button */}
+  <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+    <Logo class="text-dark justify-start" src={logo} />
+    <button
+      type="button"
+      data-hs-overlay={`#${offcanvas}`}
+      title={t("aria.closeOffcanvas")}
+      class="inline-flex size-11 items-center justify-center rounded-full bg-slate-100 text-lg text-slate-700 transition-all duration-300 hover:bg-primary hover:text-white hover:rotate-90"
+      aria-expanded="true">
+      <Icons icon="X" class="size-5" />
+    </button>
+  </div>
+
+  {/* Main navigation for mobile - visible first */}
+  <div class="my-2 lg:hidden">
+    <Navbar isMobile={true} navigationButton={navigationButton} />
+  </div>
+
+  {/* Brief company identity */}
+  {
+    (description || t("headerOffcanvas.description")) && (
+      <p
+        class="text-text-default text-sm leading-relaxed"
+        set:html={markdownify(description || t("headerOffcanvas.description"))}
+      />
+    )
+  }
+
+  {/* Contact & Social Section */}
+  <div class="mt-auto space-y-5 border-t border-slate-100 pt-5">
+    <div class="flex flex-col gap-3 text-sm">
+      {
+        address && (
+          <div class="flex items-center gap-3 text-slate-700">
+            <span class="bg-primary/10 text-primary flex size-8 shrink-0 items-center justify-center rounded-lg">
+              <Icons icon="MapPin" class="size-4" />
+            </span>
+            <span class="text-xs text-slate-600" set:html={markdownify(address)} />
+          </div>
+        )
+      }
+      {
+        email && (
+          <div class="flex items-center gap-3 text-slate-700">
+            <span class="bg-primary/10 text-primary flex size-8 shrink-0 items-center justify-center rounded-lg">
+              <Icons icon="Mail" class="size-4" />
+            </span>
+            <span class="prose-a:text-dark hover:prose-a:text-primary transition" set:html={markdownify(email)} />
+          </div>
+        )
+      }
+      {
+        phone && (
+          <div class="flex items-center gap-3 text-slate-700">
+            <span class="bg-primary/10 text-primary flex size-8 shrink-0 items-center justify-center rounded-lg">
+              <Icons icon="Phone" class="size-4" />
+            </span>
+            <span class="prose-a:text-dark hover:prose-a:text-primary transition" set:html={markdownify(phone)} />
+          </div>
+        )
+      }
+      {
+        officeHours && (
+          <div class="flex items-center gap-3 text-slate-600 text-xs">
+            <span class="bg-slate-100 text-slate-500 flex size-8 shrink-0 items-center justify-center rounded-lg">
+              <Icons icon="Clock" class="size-4" />
+            </span>
+            <span set:html={markdownify(officeHours)} />
+          </div>
+        )
+      }
+    </div>
+
+    <div class="pt-2">
+      <Social
+        linkType="follow"
+        list={social.main.filter((item) => item.enable)}
+      />
+    </div>
+  </div>
+</div>

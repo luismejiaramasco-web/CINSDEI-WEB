@@ -1,0 +1,150 @@
+{
+  "header": [
+    {
+      "enable": true,
+      "name": "Inicio",
+      "url": "/"
+    },
+    {
+      "enable": true,
+      "name": "Servicios",
+      "url": "/services/",
+      "hasChildren": true,
+      "children": [
+        {
+          "enable": true,
+          "name": "Todos los Servicios",
+          "url": "/services/"
+        },
+        {
+          "enable": true,
+          "name": "Investigación y Desarrollo",
+          "url": "/services/service-01/"
+        },
+        {
+          "enable": true,
+          "name": "Capacitación y Educación",
+          "url": "/services/service-02/"
+        },
+        {
+          "enable": true,
+          "name": "Soluciones Aplicadas",
+          "url": "/services/service-03/"
+        },
+        {
+          "enable": true,
+          "name": "Sector Público (Municipios)",
+          "url": "/services/service-04/"
+        },
+        {
+          "enable": true,
+          "name": "Sector Privado (MiPyMES)",
+          "url": "/services/service-05/"
+        },
+        {
+          "enable": true,
+          "name": "Convenios y Vinculación",
+          "url": "/services/service-06/"
+        }
+      ]
+    },
+    {
+      "enable": true,
+      "name": "Convenios",
+      "url": "/services/service-06/"
+    },
+    {
+      "enable": true,
+      "name": "Equipo",
+      "url": "/team/"
+    },
+    {
+      "enable": true,
+      "name": "Publicaciones",
+      "url": "/blog/"
+    }
+  ],
+  "footer": [
+    {
+      "label": "Enlaces Rápidos",
+      "list": [
+        {
+          "enable": true,
+          "name": "Nuestro Equipo",
+          "url": "/team/",
+          "active": true
+        },
+        {
+          "enable": true,
+          "name": "Publicaciones y Blog",
+          "url": "/blog/"
+        },
+        {
+          "enable": true,
+          "name": "Convenios de Colaboración",
+          "url": "/services/service-06/"
+        },
+        {
+          "enable": true,
+          "name": "Contacto y Vinculación",
+          "url": "/#contact"
+        }
+      ]
+    },
+    {
+      "label": "Servicios Principales",
+      "list": [
+        {
+          "enable": true,
+          "name": "Investigación y Desarrollo",
+          "url": "/services/service-01/"
+        },
+        {
+          "enable": true,
+          "name": "Capacitación y Educación",
+          "url": "/services/service-02/"
+        },
+        {
+          "enable": true,
+          "name": "Soluciones Aplicadas",
+          "url": "/services/service-03/"
+        },
+        {
+          "enable": true,
+          "name": "Sector Público y Municipios",
+          "url": "/services/service-04/"
+        },
+        {
+          "enable": true,
+          "name": "Sector Privado y MiPyMES",
+          "url": "/services/service-05/"
+        }
+      ]
+    },
+    {
+      "label": "Institucional",
+      "list": [
+        {
+          "enable": true,
+          "name": "Catálogo de Servicios",
+          "url": "/services/"
+        },
+        {
+          "enable": true,
+          "name": "Artículos Científicos",
+          "url": "/blog/"
+        },
+        {
+          "enable": true,
+          "name": "Términos y Condiciones",
+          "url": "/terms-conditions/"
+        },
+        {
+          "enable": true,
+          "name": "Aviso de Privacidad",
+          "url": "/privacy-policy/"
+        }
+      ]
+    }
+  ]
+}

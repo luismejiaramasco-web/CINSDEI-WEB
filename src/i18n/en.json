@@ -1,0 +1,86 @@
+{
+  "common": {
+    "readMore": "Leer más",
+    "readBlog": "Leer artículo",
+    "viewDetails": "Ver detalles",
+    "viewService": "Ver servicio",
+    "readMoreAbout": "Leer más sobre",
+    "learnMore": "Conocer más",
+    "learnMoreAbout": "Conocer más sobre",
+    "emailPlaceholder": "Correo electrónico",
+    "paginationPrevious": "Anterior",
+    "paginationNext": "Siguiente",
+    "home": "Inicio",
+    "tab": "Pestaña"
+  },
+  "aria": {
+    "breadcrumb": "Miga de pan",
+    "closeModal": "Cerrar modal",
+    "closeOffcanvas": "Cerrar menú lateral",
+    "footer": "Pie de página",
+    "menu": "Menú",
+    "offcanvas": "Panel lateral",
+    "openSidebarContent": "Abrir contenido lateral",
+    "pagination": "Paginación",
+    "playVideo": "Reproducir video",
+    "services": "Servicios",
+    "starRating": "Calificación de 5 estrellas",
+    "tabs": "Pestañas",
+    "toggleNavigation": "Alternar navegación"
+  },
+  "widgets": {
+    "searchTitle": "Buscar",
+    "postSearchFormPlaceholder": "Buscar publicaciones, servicios o guías...",
+    "searchInputPlaceholder": "Escribe para buscar...",
+    "categoriesTitle": "Categorías",
+    "tagsTitle": "Etiquetas",
+    "recentPostsTitle": "Publicaciones recientes"
+  },
+  "form": {
+    "choose": "Seleccionar",
+    "fallbackLabel": "Por favor define una etiqueta",
+    "fallbackName": "Por favor define un valor de nombre",
+    "fallbackPlaceholder": "Por favor define un marcador",
+    "invalidSelect": "Por favor selecciona una opción válida.",
+    "sendMessage": "Enviar Mensaje",
+    "validSelect": "¡Perfecto!",
+    "submitting": "Enviando formulario...",
+    "unknownProvider": "Proveedor de formulario desconocido.",
+    "submissionFallback": "Por favor utiliza el correo de contacto para comunicarte."
+  },
+  "notFound": {
+    "title": "Página No Encontrada",
+    "heading": "Ups, no encontramos esta página",
+    "description": "La página que buscas no existe. Verifica la URL o regresa a la página de inicio.",
+    "buttonLabel": "Volver al Inicio"
+  },
+  "headerOffcanvas": {
+    "description": "Centro de Investigación Nacional de Sinergia para el Desarrollo Empresarial e Industrial. Impulsando el desarrollo a través del conocimiento.",
+    "addressLabel": "Ubicación",
+    "contactLabel": "Contacto"
+  },
+  "blog": {
+    "authorPrefix": "Por",
+    "category": "Categoría",
+    "tagsLabel": "Etiquetas:",
+    "share": "Compartir:",
+    "paginationPrevious": "Publicación anterior",
+    "paginationNext": "Siguiente publicación"
+  },
+  "navigation": {
+    "buttonLabel": "Contáctanos"
+  },
+  "select": {
+    "loading": "Cargando...",
+    "noResults": "No se encontraron resultados",
+    "searchPlaceholder": "Buscar..."
+  },
+  "footer": {
+    "description": "Somos una organización dedicada al desarrollo de soluciones y educación innovadora para el sector público y privado, a través de la investigación continua y la capacitación constante.",
+    "quickLinksTitle": "Enlaces Rápidos",
+    "servicesTitle": "Servicios",
+    "informationTitle": "Información",
+    "copyright": "Copyright © 2026 CINSDEI. Todos los derechos reservados.",
+    "_comment": "CINSDEI - Centro de Investigación Nacional de Sinergia para el Desarrollo Empresarial e Industrial"
+  }
+}

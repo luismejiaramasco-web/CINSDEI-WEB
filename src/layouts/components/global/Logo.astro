@@ -47,8 +47,11 @@ if (Astro.props.height) {
       <>
         <OptimizedImage
           src={src ? src : logo}
-          class="logo"
-          alt={toSentenceCase("Brand logo of " + title)}
+          class="logo object-contain"
+          alt={toSentenceCase("Logo de " + title)}
+          width={96}
+          height={96}
+          loading="eager"
           style={{
             height: logoHeight,
             width: logoWidth,

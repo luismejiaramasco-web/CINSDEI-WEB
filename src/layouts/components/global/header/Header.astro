@@ -111,7 +111,7 @@ const accentAppearance = currentLayout.hasDarkAppearance ? "light" : "dark";
       ClassName,
     ]}>
     <nav class="relative container">
-      <div class="hs-dropdown relative flex items-center py-6">
+      <div class="header-inner hs-dropdown relative flex items-center py-5 transition-[padding] duration-300">
         {currentLayout.hasDarkAppearance ? <Logo src={logoSrc} /> : <Logo />}
 
         <Navbar
@@ -191,44 +191,21 @@ const accentAppearance = currentLayout.hasDarkAppearance ? "light" : "dark";
     ) as HTMLElement | null;
     if (!header) return;
 
-    let prevScrollPos = window.scrollY;
-    const startStickyAt = 0;
-    const hideTopbarAt = 100;
-    const minScrollDiff = 50;
+    const scrollThreshold = 40;
+    const hideTopbarAt = 80;
 
-    const handleScroll = (initial = false) => {
+    const handleScroll = () => {
       const currentScrollPos = window.scrollY;
-      const scrollDiff = Math.abs(currentScrollPos - prevScrollPos);
+      header.classList.toggle("is-scrolled", currentScrollPos > scrollThreshold);
       header.classList.toggle(
         "is-topbar-hidden",
         currentScrollPos > hideTopbarAt,
       );
-
-      if (currentScrollPos === 0) {
-        header.classList.remove("scroll-up", "scroll-down", "is-topbar-hidden");
-        prevScrollPos = currentScrollPos;
-        return;
-      }
-
-      if (currentScrollPos > startStickyAt) {
-        if (initial || scrollDiff >= minScrollDiff) {
-          if (currentScrollPos > prevScrollPos) {
-            header.classList.remove("scroll-up");
-            header.classList.add("scroll-down");
-          } else {
-            header.classList.remove("scroll-down");
-            header.classList.add("scroll-up");
-          }
-
-          prevScrollPos = currentScrollPos;
-        }
-      }
     };
 
-    window.addEventListener("scroll", () => handleScroll());
-    handleScroll(true);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
   }
 
-  // Uncomment if you want upwards sticky feature
   stickyHeader();
 </script>

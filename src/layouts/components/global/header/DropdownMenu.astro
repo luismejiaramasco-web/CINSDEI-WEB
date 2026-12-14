@@ -24,21 +24,24 @@ const isMenuActive = (item: NavigationLink): boolean =>
 
 <li
   class:list={[
-    "hs-dropdown nav-dropdown group [--auto-close:inside] [--offset:0px] [--strategy:fixed]",
+    "hs-dropdown nav-dropdown group [--auto-close:inside] [--offset:6px] [--strategy:static] lg:[--strategy:fixed] lg:[--trigger:hover]",
     recursive
-      ? "nav-dropdown-item [--offset:22px] [--placement:right-start]"
+      ? "nav-dropdown-item [--offset:16px] [--placement:right-start]"
       : "nav-item",
     menu.hasChildren ? "relative" : "",
   ]}
   role="menuitem">
-  <span
+  <button
+    type="button"
+    aria-haspopup="menu"
+    aria-expanded="false"
     class:list={[
-      "nav-dropdown-toggle hs-dropdown-toggle flex items-center",
+      "nav-dropdown-toggle hs-dropdown-toggle flex items-center bg-transparent border-0",
       {
         active: isMenuActive(menu),
       },
       recursive
-        ? "nav-dropdown-link justify-between"
+        ? "nav-dropdown-link justify-between w-full text-start"
         : "nav-link max-lg:flex! max-lg:justify-between",
     ]}>
     {menu.name}
@@ -75,11 +78,11 @@ const isMenuActive = (item: NavigationLink): boolean =>
         </svg>
       )
     }
-  </span>
+  </button>
   {
     menu.hasChildren && (
       <ul
-        class="nav-dropdown-list hs-dropdown-menu hs-dropdown-open:mt-2! hs-dropdown-open:pointer-events-auto hs-dropdown-open:opacity-100 pointer-events-none top-0 mt-4 hidden opacity-0 transition-[opacity,margin] max-lg:m-0! max-lg:transform-none! lg:absolute"
+        class="nav-dropdown-list hs-dropdown-menu hs-dropdown-open:pointer-events-auto hs-dropdown-open:opacity-100 pointer-events-none top-0 hidden opacity-0 transition-[opacity,transform] duration-200 max-lg:m-0! max-lg:transform-none! lg:absolute"
         {...(recursive ? { "aria-orientation": "vertical" } : {})}>
         {menu.children?.map((child) => {
           const childUrl = child.url || "/";

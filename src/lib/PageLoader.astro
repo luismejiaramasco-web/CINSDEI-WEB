@@ -5,14 +5,20 @@ import OptimizedImage from "@/components/utilities/OptimizedImage.astro";
 
 <div
   id="cinsdei-page-loader"
-  class="fixed inset-0 z-100 flex flex-col items-center justify-center bg-[#0B192C] text-white transition-all duration-700 ease-out"
-  aria-hidden="true">
-  <div class="relative flex flex-col items-center space-y-5 px-4 text-center">
-    {/* Concentric spinning and pulsing indicators */}
-    <div class="relative flex size-26 items-center justify-center">
-      <div class="absolute inset-0 animate-ping rounded-full bg-blue-500/20 duration-1000"></div>
-      <div class="border-t-primary absolute inset-0 animate-spin rounded-full border-2 border-white/15 duration-1000"></div>
-      <div class="flex size-20 items-center justify-center rounded-2xl border border-white/25 bg-white/95 p-3 shadow-2xl">
+  class="bg-theme-dark fixed inset-0 z-100 flex flex-col items-center justify-center overflow-hidden text-white"
+  role="status"
+  aria-label="Cargando CINSDEI"
+  aria-live="polite">
+  {/* Subtle architectural blueprint grid & ambient glow */}
+  <div class="loader-grid pointer-events-none absolute inset-0 opacity-20" aria-hidden="true"></div>
+  <div class="loader-glow pointer-events-none absolute size-96 rounded-full" aria-hidden="true"></div>
+
+  <div class="loader-stage relative z-10 flex flex-col items-center px-6 text-center">
+    {/* Refined dual-ring orbital emblem */}
+    <div class="relative flex size-28 items-center justify-center">
+      <div class="loader-ring-outer absolute inset-0 rounded-full border border-white/10"></div>
+      <div class="loader-ring-inner absolute inset-2 rounded-full border border-white/10"></div>
+      <div class="loader-badge flex size-20 items-center justify-center rounded-2xl border border-white/25 bg-white/95 p-3 shadow-2xl">
         <OptimizedImage
           src="/images/logo-cinsdei.png"
           alt="Logo CINSDEI"
@@ -24,66 +30,200 @@ import OptimizedImage from "@/components/utilities/OptimizedImage.astro";
       </div>
     </div>
 
-    {/* Brand name and subtitle */}
-    <div class="space-y-1">
-      <span class="block text-2xl font-bold tracking-widest text-white">
+    {/* Brand identity */}
+    <div class="loader-copy mt-6 space-y-1.5">
+      <span class="block text-2xl font-bold tracking-widest text-white sm:text-3xl">
         CINSDEI
       </span>
-      <span class="block text-xs font-medium uppercase tracking-widest text-slate-400">
-        Centro de Investigación Nacional
+      <span class="block max-w-xs text-xs font-medium uppercase tracking-widest text-slate-300">
+        Impulsando el Desarrollo a Través del Conocimiento
       </span>
     </div>
 
-    {/* Sleek precision loading line */}
-    <div class="mt-2 h-1 w-44 overflow-hidden rounded-full bg-white/10">
-      <div class="loader-line h-full w-full rounded-full bg-linear-to-r from-blue-500 via-sky-400 to-amber-500"></div>
+    {/* Determinate-feel precision progress bar */}
+    <div class="mt-6 h-1 w-52 overflow-hidden rounded-full bg-white/15">
+      <div id="cinsdei-loader-bar" class="loader-bar h-full rounded-full bg-linear-to-r from-blue-500 via-cyan-400 to-amber-500"></div>
     </div>
   </div>
 </div>
 
 <style>
-  .loader-line {
-    animation: loader-slide 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  #cinsdei-page-loader {
+    transition:
+      opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 550ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 550ms ease;
   }
 
-  @keyframes loader-slide {
-    0% {
-      transform: translateX(-100%);
-    }
-    50% {
-      transform: translateX(0%);
-    }
-    100% {
-      transform: translateX(100%);
-    }
+  .loader-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.08) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(circle at center, black 25%, transparent 75%);
+  }
+
+  .loader-glow {
+    background: radial-gradient(
+      circle,
+      rgb(29 78 216 / 0.38) 0%,
+      rgb(14 165 233 / 0.14) 45%,
+      transparent 72%
+    );
+    filter: blur(24px);
+    animation: loader-breathe 2.6s ease-in-out infinite;
+  }
+
+  .loader-stage {
+    animation: loader-rise 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .loader-ring-outer {
+    border-top-color: #3b82f6;
+    border-right-color: rgb(56 189 248 / 0.5);
+    animation: loader-spin 1.4s linear infinite;
+  }
+
+  .loader-ring-inner {
+    border-bottom-color: #f59e0b;
+    border-left-color: rgb(251 146 60 / 0.45);
+    animation: loader-spin-reverse 2.2s linear infinite;
+  }
+
+  .loader-bar {
+    width: 18%;
+    animation: loader-progress 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transition: width 260ms ease-out;
+  }
+
+  #cinsdei-page-loader.loader-complete .loader-bar {
+    animation: none;
+    width: 100%;
   }
 
   #cinsdei-page-loader.loader-hidden {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: scale(1.02);
+    transform: translateY(-10px) scale(1.015);
+  }
+
+  @keyframes loader-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes loader-spin-reverse {
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+
+  @keyframes loader-breathe {
+    0%,
+    100% {
+      transform: scale(0.95);
+      opacity: 0.75;
+    }
+    50% {
+      transform: scale(1.08);
+      opacity: 1;
+    }
+  }
+
+  @keyframes loader-rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes loader-progress {
+    0% {
+      width: 10%;
+    }
+    60% {
+      width: 72%;
+    }
+    100% {
+      width: 88%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .loader-ring-outer,
+    .loader-ring-inner,
+    .loader-glow,
+    .loader-stage,
+    .loader-bar {
+      animation: none;
+    }
+
+    .loader-bar {
+      width: 100%;
+    }
+
+    #cinsdei-page-loader {
+      transition: opacity 180ms ease;
+    }
   }
 </style>
 
-<script>
-  function hideLoader(): void {
+<script is:inline>
+  (() => {
     const loader = document.getElementById("cinsdei-page-loader");
     if (!loader) return;
 
-    setTimeout(() => {
-      loader.classList.add("loader-hidden");
-      setTimeout(() => {
-        loader.remove();
-      }, 700);
-    }, 450);
-  }
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    let isRepeatVisit = false;
+    try {
+      isRepeatVisit = sessionStorage.getItem("cinsdei_loaded") === "1";
+    } catch {
+      isRepeatVisit = false;
+    }
 
-  if (document.readyState === "complete") {
-    hideLoader();
-  } else {
-    window.addEventListener("load", hideLoader);
-    // Fallback safety to never block navigation
-    setTimeout(hideLoader, 2500);
-  }
+    let dismissed = false;
+    const dismiss = (delayMs) => {
+      if (dismissed) return;
+      dismissed = true;
+
+      try {
+        sessionStorage.setItem("cinsdei_loaded", "1");
+      } catch {
+        // ignore storage restrictions
+      }
+
+      loader.classList.add("loader-complete");
+      window.setTimeout(() => {
+        loader.classList.add("loader-hidden");
+        window.setTimeout(() => {
+          loader.remove();
+        }, prefersReducedMotion ? 200 : 580);
+      }, delayMs);
+    };
+
+    // Fast transition on internal page clicks; polished splash on first session load
+    const settleDelay = prefersReducedMotion ? 0 : isRepeatVisit ? 140 : 520;
+
+    if (document.readyState === "complete") {
+      dismiss(settleDelay);
+    } else {
+      window.addEventListener("load", () => dismiss(settleDelay), {
+        once: true,
+      });
+      window.setTimeout(() => dismiss(0), 2200);
+    }
+
+    // Ensure browser back/forward cache never restores a stuck overlay
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) dismiss(0);
+    });
+  })();
 </script>
